@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\LoginController;
 
 //**PRUEBAS DE RUTAS */
 Route::get('/', function () {
@@ -49,3 +50,8 @@ Route::get('usuario/login', [UsuarioController::class, 'login']);
 Route::post('usuario/processlogin', [UsuarioController::class, 'processLogin'])->name('usuario.procesarlogin');
 Route::get('usuario/logout', [UsuarioController::class, 'logout'])->name('usuario.logout');
 //------------------------------------------------------
+
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::post('/login', [LoginController::class, 'login'])->name('login.process');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/dashboard', [LoginController::class, 'dashboard'])->middleware('auth')->name('dashboard');
